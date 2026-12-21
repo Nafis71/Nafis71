@@ -1,0 +1,46 @@
+<svg width="412" height="204" viewBox="0 0 412 204" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cupertino Picker">
+  <defs>
+    <linearGradient id="cpBg" x1="0" y1="0" x2="412" y2="204" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F6F8FA" />
+    </linearGradient>
+    <radialGradient id="cpGlow" cx="90%" cy="10%" r="55%">
+      <stop offset="0%" stop-color="#BC4C00" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="cpClip"><rect x="1" y="1" width="410" height="202" rx="14" /></clipPath>
+  </defs>
+  <rect x="1" y="1" width="410" height="202" rx="14" fill="url(#cpBg)" stroke="#D0D7DE" stroke-width="1.5" />
+  <rect x="2" y="2" width="408" height="200" rx="13" fill="url(#cpGlow)" />
+  <g clip-path="url(#cpClip)">
+    <rect x="1" y="1" width="410" height="3" fill="#BC4C00" />
+  </g>
+
+  <rect x="20" y="23" width="10" height="3.5" rx="1" fill="#BC4C00" />
+  <rect x="24" y="28.5" width="12" height="3.5" rx="1" fill="#9A6700" />
+  <rect x="20" y="34" width="14" height="3.5" rx="1" fill="#0969DA" />
+  <text x="42" y="38" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#1F2328">Cupertino Picker</text>
+
+  <rect x="282" y="20" width="110" height="24" rx="12" fill="#F6F8FA" stroke="#BC4C00" stroke-opacity="0.75" />
+  <circle cx="296" cy="32" r="3.2" fill="#BC4C00">
+    <animate attributeName="opacity" values="1;0.3;1" dur="2.2s" begin="1.2s" repeatCount="indefinite" />
+  </circle>
+  <text x="306" y="36" font-family="'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="700" fill="#BC4C00">PUB.DEV PKG</text>
+
+  <text x="20" y="64" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#BC4C00">Country &amp; State Selector Package</text>
+
+  <text x="20" y="94" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#57606A">• iOS-style bottom sheet with live search</text>
+  <text x="20" y="116" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#57606A">• Flags, localized names &amp; custom motion</text>
+
+  <line x1="20" y1="142" x2="392" y2="142" stroke="#D8DEE4" stroke-width="1" />
+
+  <g font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="600">
+    <rect x="20" y="158" width="72" height="26" rx="6" fill="#F6F8FA" stroke="#D0D7DE" />
+    <text x="56" y="175" text-anchor="middle" fill="#9A6700">Flutter</text>
+    <rect x="100" y="158" width="54" height="26" rx="6" fill="#F6F8FA" stroke="#D0D7DE" />
+    <text x="127" y="175" text-anchor="middle" fill="#0969DA">Dart</text>
+    <rect x="162" y="158" width="72" height="26" rx="6" fill="#F6F8FA" stroke="#D0D7DE" />
+    <text x="198" y="175" text-anchor="middle" fill="#BC4C00">pub.dev</text>
+  </g>
+  <text x="392" y="175" text-anchor="end" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#BC4C00">VIEW PKG →</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg width="412" height="204" viewBox="0 0 412 204" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chit-Chat">
+  <defs>
+    <linearGradient id="ccBg" x1="0" y1="0" x2="412" y2="204" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F6F8FA" />
+    </linearGradient>
+    <radialGradient id="ccGlow" cx="90%" cy="10%" r="55%">
+      <stop offset="0%" stop-color="#1A7F37" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="ccClip"><rect x="1" y="1" width="410" height="202" rx="14" /></clipPath>
+  </defs>
+  <rect x="1" y="1" width="410" height="202" rx="14" fill="url(#ccBg)" stroke="#D0D7DE" stroke-width="1.5" />
+  <rect x="2" y="2" width="408" height="200" rx="13" fill="url(#ccGlow)" />
+  <g clip-path="url(#ccClip)">
+    <rect x="1" y="1" width="410" height="3" fill="#1A7F37" />
+  </g>
+
+  <path d="M22 25 L29 22 L36 25 V31 C36 35 29 38 29 38 C29 38 22 35 22 31 Z" stroke="#1A7F37" stroke-width="1.6" fill="#1A7F37" fill-opacity="0.14" />
+  <text x="44" y="38" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#1F2328">Chit-Chat</text>
+
+  <rect x="282" y="20" width="110" height="24" rx="12" fill="#F6F8FA" stroke="#1A7F37" stroke-opacity="0.75" />
+  <circle cx="296" cy="32" r="3.2" fill="#1A7F37">
+    <animate attributeName="opacity" values="1;0.3;1" dur="2.2s" begin="0.4s" repeatCount="indefinite" />
+  </circle>
+  <text x="306" y="36" font-family="'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="700" fill="#1A7F37">ENCRYPTED</text>
+
+  <text x="20" y="64" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#1A7F37">E2E Encrypted Android Chat Module</text>
+
+  <text x="20" y="94" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#57606A">• Hybrid AES + RSA message encryption</text>
+  <text x="20" y="116" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#57606A">• Real-time Firebase Auth, DB &amp; Storage</text>
+
+  <line x1="20" y1="142" x2="392" y2="142" stroke="#D8DEE4" stroke-width="1" />
+
+  <g font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="600">
+    <rect x="20" y="158" width="54" height="26" rx="6" fill="#F6F8FA" stroke="#D0D7DE" />
+    <text x="47" y="175" text-anchor="middle" fill="#8250DF">Java</text>
+    <rect x="82" y="158" width="84" height="26" rx="6" fill="#F6F8FA" stroke="#D0D7DE" />
+    <text x="124" y="175" text-anchor="middle" fill="#1A7F37">AES + RSA</text>
+    <rect x="174" y="158" width="80" height="26" rx="6" fill="#F6F8FA" stroke="#D0D7DE" />
+    <text x="214" y="175" text-anchor="middle" fill="#1F2328">Firebase</text>
+  </g>
+  <text x="392" y="175" text-anchor="end" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#1A7F37">VIEW REPO →</text>
+</svg>
