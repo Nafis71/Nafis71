@@ -1,0 +1,45 @@
+name: Update Contribution City
+
+on:
+  schedule:
+    - cron: "15 18 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/generate_city.py"
+      - ".github/workflows/contribution-city.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-city:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate Contribution City SVG
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/generate_city.py --username "${{ github.repository_owner }}" --output assets/contribution-city.svg --light-output assets/contribution-city-light.svg
+
+      - name: Commit updated SVG if changed
+        run: |
+          if git diff --quiet assets/contribution-city.svg assets/contribution-city-light.svg; then
+            echo "No changes to Contribution City."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/contribution-city.svg assets/contribution-city-light.svg
+          git commit -m "chore(city): refresh contribution city svg"
+          git push
