@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   build-city:
@@ -32,14 +33,84 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/generate_city.py --username "${{ github.repository_owner }}" --output assets/contribution-city.svg --light-output assets/contribution-city-light.svg
 
-      - name: Commit updated SVG if changed
+      - name: Commit signed update via GitHub API and open/auto-merge PR
+        env:
+          GH_TOKEN: ${{ secrets.CITY_PR_TOKEN || secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          BASE_BRANCH: main
+          HEAD_BRANCH: chore/update-contribution-city
         run: |
           if git diff --quiet assets/contribution-city.svg assets/contribution-city-light.svg; then
             echo "No changes to Contribution City."
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/contribution-city.svg assets/contribution-city-light.svg
-          git commit -m "chore(city): refresh contribution city svg"
-          git push
+
+          # Ensure target branch exists at current main HEAD
+          MAIN_SHA="$(gh api "repos/${REPO}/git/ref/heads/${BASE_BRANCH}" --jq '.object.sha')"
+          if gh api "repos/${REPO}/git/ref/heads/${HEAD_BRANCH}" >/dev/null 2>&1; then
+            gh api -X PATCH "repos/${REPO}/git/refs/heads/${HEAD_BRANCH}" -f sha="${MAIN_SHA}" -F force=true >/dev/null
+          else
+            gh api -X POST "repos/${REPO}/git/refs" -f ref="refs/heads/${HEAD_BRANCH}" -f sha="${MAIN_SHA}" >/dev/null
+          fi
+
+          # Create GitHub-signed commit via GraphQL createCommitOnBranch
+          python3 - << 'PYEOF'
+          import base64, json, os, subprocess
+
+          repo = os.environ["REPO"]
+          head_branch = os.environ["HEAD_BRANCH"]
+          main_sha = subprocess.check_output(
+              ["gh", "api", f"repos/{repo}/git/ref/heads/{head_branch}", "--jq", ".object.sha"],
+              text=True,
+          ).strip()
+
+          files = [
+              "assets/contribution-city.svg",
+              "assets/contribution-city-light.svg",
+          ]
+          additions = []
+          for path in files:
+              with open(path, "rb") as f:
+                  b64 = base64.b64encode(f.read()).decode("ascii")
+              additions.append({"path": path, "contents": b64})
+
+          query = """
+          mutation($input: CreateCommitOnBranchInput!) {
+            createCommitOnBranch(input: $input) {
+              commit { oid }
+            }
+          }
+          """
+          payload = {
+              "query": query,
+              "variables": {
+                  "input": {
+                      "branch": {
+                          "repositoryNameWithOwner": repo,
+                          "branchName": head_branch,
+                      },
+                      "message": {
+                          "headline": "chore(city): refresh contribution city svg"
+                      },
+                      "fileChanges": {"additions": additions},
+                      "expectedHeadOid": main_sha,
+                  }
+              },
+          }
+          subprocess.run(
+              ["gh", "api", "graphql", "--input", "-"],
+              input=json.dumps(payload),
+              text=True,
+              check=True,
+          )
+          PYEOF
+
+          # Create PR if none open for HEAD_BRANCH, then enable auto-merge
+          PR_NUM="$(gh pr list --repo "${REPO}" --head "${HEAD_BRANCH}" --state open --json number --jq '.[0].number')"
+          if [ -z "${PR_NUM}" ]; then
+            PR_URL="$(gh pr create --repo "${REPO}" --base "${BASE_BRANCH}" --head "${HEAD_BRANCH}" \
+              --title "chore(city): refresh contribution city svg" \
+              --body "Automated daily Contribution City SVG refresh (GitHub API signed commit).")"
+            PR_NUM="$(basename "${PR_URL}")"
+          fi
+          gh pr merge "${PR_NUM}" --repo "${REPO}" --auto --squash || true
